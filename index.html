@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poster Design</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:100%; height:100%; background:#000; overflow-x:hidden; overflow-y:scroll; scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+  .slide { width:100vw; height:100vh; scroll-snap-align: start; position:relative; display:block; overflow:hidden; }
+  .slide img { width:100%; height:100%; object-fit:cover; display:block; }
+  .counter { position:fixed; bottom:20px; right:24px; color:rgba(255,255,255,0.75); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size:13px; letter-spacing:0.05em; z-index:10; background:rgba(0,0,0,0.35); padding:6px 12px; border-radius:20px; backdrop-filter: blur(4px); pointer-events:none; }
+  .progress { position:fixed; top:0; left:0; height:3px; background:rgba(255,255,255,0.9); z-index:10; transition: width 0.1s linear; }
+  ::-webkit-scrollbar { width:0; height:0; }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="counter" id="counter">1 / 14</div>
+
+<section class="slide" id="slide-1"><img src="1.jpg" alt="Slide 1"></section>
+<section class="slide" id="slide-2"><img src="2.jpg" alt="Slide 2"></section>
+<section class="slide" id="slide-3"><img src="3.jpg" alt="Slide 3"></section>
+<section class="slide" id="slide-4"><img src="4.jpg" alt="Slide 4"></section>
+<section class="slide" id="slide-5"><img src="5.jpg" alt="Slide 5"></section>
+<section class="slide" id="slide-6"><img src="6.jpg" alt="Slide 6"></section>
+<section class="slide" id="slide-7"><img src="7.jpg" alt="Slide 7"></section>
+<section class="slide" id="slide-8"><img src="8.jpg" alt="Slide 8"></section>
+<section class="slide" id="slide-9"><img src="9.jpg" alt="Slide 9"></section>
+<section class="slide" id="slide-10"><img src="10.jpg" alt="Slide 10"></section>
+<section class="slide" id="slide-11"><img src="11.jpg" alt="Slide 11"></section>
+<section class="slide" id="slide-12"><img src="12.jpg" alt="Slide 12"></section>
+<section class="slide" id="slide-13"><img src="13.jpg" alt="Slide 13"></section>
+<section class="slide" id="slide-14"><img src="14.jpg" alt="Slide 14"></section>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  const total = slides.length;
+
+  function updateOnScroll(){
+    const scrollTop = window.scrollY;
+    const winH = window.innerHeight;
+    const idx = Math.round(scrollTop / winH);
+    const clamped = Math.min(Math.max(idx,0), total-1);
+    counter.textContent = (clamped+1) + ' / ' + total;
+    const docH = document.body.scrollHeight - winH;
+    const pct = docH > 0 ? (scrollTop/docH)*100 : 0;
+    progress.style.width = pct + '%';
+  }
+
+  window.addEventListener('scroll', updateOnScroll, { passive: true });
+  window.addEventListener('resize', updateOnScroll);
+  updateOnScroll();
+
+  document.addEventListener('keydown', (e) => {
+    const winH = window.innerHeight;
+    const current = Math.round(window.scrollY / winH);
+    if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+      e.preventDefault();
+      window.scrollTo({ top: Math.min(current+1, total-1)*winH, behavior:'smooth' });
+    } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+      e.preventDefault();
+      window.scrollTo({ top: Math.max(current-1, 0)*winH, behavior:'smooth' });
+    }
+  });
+</script>
+</body>
+</html>
